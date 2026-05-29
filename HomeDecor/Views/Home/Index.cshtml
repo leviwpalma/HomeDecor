@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container mt-5">
+    <div class="text-center">
+        <h1 class="display-4 fw-bold text-dark">Bienvenido a Home Decor</h1>
+        <p class="lead text-muted">Sistema de Gestión de Inventarios Profesional</p>
+        <hr class="my-4">
+    </div>
+
+    <div class="row g-4 mt-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100 p-4">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">📦 Inventario de Stock</h5>
+                    <p class="card-text text-muted">Gestiona tus productos, precios y niveles de stock actualizados.</p>
+                    <a asp-controller="Stock" asp-action="Index" class="btn btn-dark mt-3">Ir al Inventario</a>
+                </div>
+            </div>
+        </div>
+
+       
+    </div>
+</div>

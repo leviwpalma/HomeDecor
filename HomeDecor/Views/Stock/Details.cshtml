@@ -1,0 +1,60 @@
+﻿@model HomeDecor.Models.Stock
+
+@{
+    ViewData["Title"] = "Detalles del Producto";
+}
+
+<div class="mb-4">
+    <h2 class="text-dark" style="font-weight: 600;">Ficha del Producto</h2>
+    <p class="text-muted">Consulta la información técnica detallada del artículo seleccionado.</p>
+</div>
+
+<hr />
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow-sm border-0" style="border-radius: 12px; overflow: hidden;">
+            <div class="card-header text-white p-3" style="background-color: #1a1a1a; border-bottom: 3px solid #c5a880;">
+                <h5 class="m-0 fw-bold">@Html.DisplayFor(model => model.Nombre_Producto)</h5>
+            </div>
+            <div class="card-body p-4 bg-light">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <small class="text-uppercase text-muted d-block fw-bold tracking-wide">Código Único (SKU)</small>
+                        <span class="badge bg-white text-dark border px-3 py-2 fs-6 mt-1">@Html.DisplayFor(model => model.SKU)</span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-uppercase text-muted d-block fw-bold tracking-wide">Precio al Público</small>
+                        <span class="fs-4 fw-bold text-success d-block mt-1">$@Html.DisplayFor(model => model.Precio_Venta)</span>
+                    </div>
+
+                    <div class="col-12">
+                        <small class="text-uppercase text-muted d-block fw-bold tracking-wide">Descripción Comercial</small>
+                        <p class="bg-white p-3 border rounded text-secondary mt-1">
+                            @(string.IsNullOrEmpty(Model.Descripcion) ? "Sin descripción registrada." : Model.Descripcion)
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-uppercase text-muted d-block fw-bold tracking-wide mb-1">Stock Mínimo</small>
+                        <span class="badge bg-warning text-dark px-3 py-2">@Html.DisplayFor(model => model.Stock_Minimo) unidades</span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-uppercase text-muted d-block fw-bold tracking-wide mb-1">Stock Máximo</small>
+                        <span class="badge bg-info text-dark px-3 py-2">@Html.DisplayFor(model => model.Stock_Maximo) unidades</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-white p-3 d-flex gap-2 justify-content-end">
+                <a asp-action="Edit" asp-route-id="@Model?.ID" class="btn btn-dark px-4" style="background-color: #1a1a1a; border: 1px solid #c5a880;">
+                    Editar Ficha
+                </a>
+                <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                    Volver al Catálogo
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

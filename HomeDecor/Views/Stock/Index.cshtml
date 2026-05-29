@@ -1,0 +1,111 @@
+﻿@model IEnumerable<HomeDecor.Models.Stock>
+
+@{
+    ViewData["Title"] = "Control de Inventario";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="text-dark m-0" style="font-weight: 600;">Catálogo de Productos</h2>
+        <p class="text-muted m-0">Administración y control del stock general de Home Decor</p>
+    </div>
+
+    
+    <a asp-controller="Stock" asp-action="Create" class="btn btn-dark px-4" style="background-color: #1a1a1a; border: 1px solid #c5a880;">
+        + Agregar Producto
+    </a>
+</div>
+
+<div class="card mb-4 border-0 shadow-sm" style="border-radius: 8px; background-color: #f8f9fa;">
+    <div class="card-body p-3">
+        <form asp-controller="Stock" asp-action="Index" method="get" class="row g-2 align-items-center">
+            <div class="col-md-9 col-sm-8">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted">
+                        🔍
+                    </span>
+                    <input type="text" name="buscar" class="form-control border-start-0"
+                           placeholder="Buscar por nombre de producto o código SKU..."
+                           value="@ViewData["FiltroActual"]" />
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-4 d-grid gap-2 d-md-flex">
+                <button type="submit" class="btn btn-dark w-100" style="background-color: #1a1a1a; border: 1px solid #c5a880;">
+                    Buscar
+                </button>
+                @if (!string.IsNullOrEmpty(ViewData["FiltroActual"]?.ToString()))
+                {
+                    <a asp-controller="Stock" asp-action="Index" class="btn btn-outline-secondary">Limpiar</a>
+                }
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="table-responsive shadow-sm" style="border-radius: 8px; overflow: hidden;">
+    <table class="table table-hover align-middle m-0">
+        <thead style="background-color: #1a1a1a; color: #ffffff; border-bottom: 2px solid #c5a880;">
+            <tr>
+                <th class="py-3 ps-3">Producto</th>
+                <th class="py-3">SKU</th>
+                <th class="py-3">Descripción</th>
+                <th class="py-3">Precio de Venta</th>
+                <th class="py-3">Mín.</th>
+                <th class="py-3">Máx.</th>
+                <th class="py-3 text-center" style="width: 240px;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold text-secondary ps-3">
+                            @Html.DisplayFor(modelItem => item.Nombre_Producto)
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-dark border px-2 py-2">@Html.DisplayFor(modelItem => item.SKU)</span>
+                        </td>
+                        <td class="text-truncate" style="max-width: 220px;" title="@item.Descripcion">
+                            @Html.DisplayFor(modelItem => item.Descripcion)
+                        </td>
+                        <td class="fw-bold text-success">
+                            $@Html.DisplayFor(modelItem => item.Precio_Venta)
+                        </td>
+                        <td>
+                            <span class="badge bg-warning text-dark">@Html.DisplayFor(modelItem => item.Stock_Minimo)</span>
+                        </td>
+                        <td>
+                            <span class="badge bg-info text-dark">@Html.DisplayFor(modelItem => item.Stock_Maximo)</span>
+                        </td>
+                        <td class="text-center">
+                            <div class="btn-group" role="group">
+                                
+                                <a asp-controller="Stock" asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-outline-secondary px-3">Editar</a>
+                                <a asp-controller="Stock" asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info px-3">Detalles</a>
+                                <a asp-controller="Stock" asp-action="Delete" asp-route-id="@item.ID" class="btn btn-sm btn-outline-danger px-3">Eliminar</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center py-5 text-muted">
+                        <p class="mb-0 fs-5 fw-bold">No se encontraron productos.</p>
+                        @if (!string.IsNullOrEmpty(ViewData["FiltroActual"]?.ToString()))
+                        {
+                            <small>No hay registros que coincidan con la búsqueda: "@ViewData["FiltroActual"]".</small>
+                        }
+                        else
+                        {
+                            <small>Haz clic en "Agregar Producto" para registrar el primero en el sistema.</small>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
